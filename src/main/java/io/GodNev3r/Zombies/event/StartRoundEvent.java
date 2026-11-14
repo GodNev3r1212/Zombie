@@ -1,0 +1,30 @@
+package io.GodNev3r.Zombies.event;
+
+import io.GodNev3r.Zombies.ZombiesWorld;
+import io.GodNev3r.Zombies.util.HandlerListGetter;
+import org.bukkit.event.HandlerList;
+
+public final class StartRoundEvent extends ZombiesEvent {
+    public static final HandlerList HANDLERS = new HandlerList();
+
+    @HandlerListGetter
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
+    }
+
+    private final int round;
+
+    public StartRoundEvent(final ZombiesWorld world, final int round) {
+        super(world);
+        this.round = round;
+    }
+
+    public int getRound() {
+        return round;
+    }
+
+    @Override
+    public HandlerList getHandlers() {
+        return HANDLERS;
+    }
+}

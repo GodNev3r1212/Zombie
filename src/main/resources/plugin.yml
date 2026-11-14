@@ -1,0 +1,13 @@
+name: Zombies
+main: io.GodNev3r.Zombies.ZombiesPlugin
+api-version: 1.20
+version: ${project.version}
+author: GodNev3r
+commands:
+  zombies:
+    description: Comando del plugin Zombies
+    permission: zombies
+permissions:
+  zombies:
+    default: op
+    description: Dà accesso al comando del plugin Zombies

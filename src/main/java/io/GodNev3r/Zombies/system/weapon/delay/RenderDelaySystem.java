@@ -1,0 +1,43 @@
+package io.GodNev3r.Zombies.system.weapon.delay;
+
+import io.GodNev3r.Zombies.data.Component;
+import io.GodNev3r.Zombies.ZombiesPlayer;
+import io.GodNev3r.Zombies.weapon.Weapon;
+import io.GodNev3r.Zombies.weapon.DelayData;
+import io.GodNev3r.Zombies.event.weapon.WeaponDelayChangeEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+
+public final class RenderDelaySystem implements Listener {
+    @EventHandler
+    private void onPlayerItemHeld(final PlayerItemHeldEvent event) {
+        final ZombiesPlayer player = new ZombiesPlayer(event.getPlayer());
+        if (!player.getWorld().isGameRunning() || !player.isAlive()) {
+            return;
+        }
+        renderDelay(player, event.getNewSlot());
+    }
+
+    @EventHandler
+    private void onWeaponDelayChange(final WeaponDelayChangeEvent event) {
+        renderDelay(event.getPlayer(), event.getPlayer().getBukkit().getInventory().getHeldItemSlot());
+    }
+
+    private void renderDelay(final ZombiesPlayer player, final int slot) {
+        final Weapon weapon = player.getWeapon(slot);
+        if (weapon == null) {
+            player.getBukkit().setExp(0);
+            return;
+        }
+        final Component delayComponent = weapon.getComponent(Weapon.DELAY);
+        if (delayComponent == null) {
+            player.getBukkit().setExp(0);
+            return;
+        }
+        final int delay = weapon.getData().delay.delay();
+        final int remainingDelay = delayComponent.getOrDefault(DelayData.REMAINING_DELAY, 0);
+        final float progress = (float) (delay - remainingDelay) / delay;
+        player.getBukkit().setExp(progress);
+    }
+}
